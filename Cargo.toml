@@ -9,6 +9,14 @@ readme = "README.md"
 keywords = ["kitty", "graphics", "tui", "ratatui", "terminal"]
 categories = ["command-line-interface", "visualization"]
 
+# Lint policy: warnings are errors, matching the crate's standalone CI gate and
+# mtmon's workspace policy. Declared directly (not `[lints] workspace = true`)
+# so the crate stays standalone-buildable in its own repo; when built as a
+# mtmon workspace member this is equivalent to the inherited policy.
+[lints.rust]
+warnings = { level = "deny", priority = -1 }
+unused = { level = "deny", priority = -1 }
+
 [dependencies]
 ratatui = "0.29"
 libc = "0.2"
